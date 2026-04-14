@@ -236,16 +236,18 @@ export default function Home() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const filtersChangedRef = useRef(false);
+  const prevFiltersRef = useRef({ filterRoutes, filterForms, filterCombination });
   useEffect(() => {
-    if (!filtersChangedRef.current) {
-      filtersChangedRef.current = true;
-      return;
-    }
-    if (showSuggestions && query.length >= 2) {
+    const prev = prevFiltersRef.current;
+    const changed =
+      prev.filterRoutes !== filterRoutes ||
+      prev.filterForms !== filterForms ||
+      prev.filterCombination !== filterCombination;
+    prevFiltersRef.current = { filterRoutes, filterForms, filterCombination };
+    if (changed && showSuggestions && query.length >= 2) {
       fetchSuggestions(query);
     }
-  }, [fetchSuggestions, showSuggestions, query]);
+  }, [filterRoutes, filterForms, filterCombination, fetchSuggestions, showSuggestions, query]);
 
   useEffect(() => {
     const el = listRef.current;
@@ -308,7 +310,7 @@ export default function Home() {
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-[680px] px-5 py-16">
+      <div className="mx-auto max-w-[680px] px-4 py-6 sm:px-5 sm:py-16">
         <div className="mb-6 flex justify-end">
           <Button
             variant="ghost"
@@ -463,7 +465,7 @@ export default function Home() {
               ref={listRef}
               id="suggestion-list"
               role="listbox"
-              className="absolute left-0 right-0 top-full z-10 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-border/60 bg-card shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
+              className="absolute left-0 right-0 top-full z-10 mt-2 max-h-[50vh] sm:max-h-[70vh] overflow-y-auto rounded-xl border border-border/60 bg-card shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
             >
               {suggestions.length === 0 ? (
                 <div className="px-5 py-5 text-center text-[14px] text-muted-foreground">
