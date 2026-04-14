@@ -105,7 +105,7 @@ const dict = {
   },
 } as const;
 
-export type Dict = (typeof dict)["en"];
+export type Dict = { [K in keyof (typeof dict)["en"]]: string };
 
 export function getDict(locale: Locale): Dict {
   return dict[locale];

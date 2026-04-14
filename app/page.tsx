@@ -342,38 +342,33 @@ export default function Home() {
               className="h-[48px] flex-1 rounded-xl border-border/60 bg-card px-4 text-[16px] font-normal shadow-sm transition-shadow placeholder:text-muted-foreground/50 focus-visible:shadow-md"
             />
             <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className="relative h-[48px] w-[48px] shrink-0 rounded-xl border-border/60 shadow-sm"
+              <PopoverTrigger className="relative inline-flex h-[48px] w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/60 bg-card shadow-sm transition-colors hover:bg-accent">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="4" x2="4" y1="21" y2="14" />
-                    <line x1="4" x2="4" y1="10" y2="3" />
-                    <line x1="12" x2="12" y1="21" y2="12" />
-                    <line x1="12" x2="12" y1="8" y2="3" />
-                    <line x1="20" x2="20" y1="21" y2="16" />
-                    <line x1="20" x2="20" y1="12" y2="3" />
-                    <line x1="2" x2="6" y1="14" y2="14" />
-                    <line x1="10" x2="14" y1="8" y2="8" />
-                    <line x1="18" x2="22" y1="16" y2="16" />
-                  </svg>
-                  {activeFilterCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                      {activeFilterCount}
-                    </span>
-                  )}
-                </Button>
+                  <line x1="4" x2="4" y1="21" y2="14" />
+                  <line x1="4" x2="4" y1="10" y2="3" />
+                  <line x1="12" x2="12" y1="21" y2="12" />
+                  <line x1="12" x2="12" y1="8" y2="3" />
+                  <line x1="20" x2="20" y1="21" y2="16" />
+                  <line x1="20" x2="20" y1="12" y2="3" />
+                  <line x1="2" x2="6" y1="14" y2="14" />
+                  <line x1="10" x2="14" y1="8" y2="8" />
+                  <line x1="18" x2="22" y1="16" y2="16" />
+                </svg>
+                {activeFilterCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                    {activeFilterCount}
+                  </span>
+                )}
               </PopoverTrigger>
               <PopoverContent align="end" className="w-[280px] p-4">
                 <div className="space-y-4">
