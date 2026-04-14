@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Drug {
+  tmtId             String           @id
+  fsn               String
+  tradeName         String
+  company           String
+  country           String?
+  form              String?
+  formProperty      String?
+  route             String?
+  packageSize       String?
+  packageUnit       String?
+  genericName       String?
+  ingredientCount   Int              @default(0)
+  isMultiIngredient Boolean          @default(false)
+  invalid           Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  ingredients       DrugIngredient[]
+
+  @@index([company])
+  @@index([form])
+  @@index([route])
+  @@index([genericName])
+  @@index([tradeName])
+}
+
+model Ingredient {
+  id    String           @id @default(cuid())
+  name  String           @unique
+  drugs DrugIngredient[]
+}
+
+model DrugIngredient {
+  drugId       String
+  ingredientId String
+  ordinal      Int
+  strength     String?
+  perUnit      String?
+  drug         Drug       @relation(fields: [drugId], references: [tmtId])
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([drugId, ingredientId])
+  @@index([ingredientId])
+}
