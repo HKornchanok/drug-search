@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
+import { LocaleProvider } from "@/lib/locale-context";
+import { Nav } from "@/components/nav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,7 +32,16 @@ export default function RootLayout({
       className={`${inter.variable} ${sourceCodePro.variable} h-full antialiased light`}
       style={{ colorScheme: "light" }}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <LocaleProvider>
+          <main className="flex-1">
+            <div className="mx-auto max-w-[680px] px-4 py-6 sm:px-5 sm:py-16">
+              <Nav />
+              {children}
+            </div>
+          </main>
+        </LocaleProvider>
+      </body>
     </html>
   );
 }

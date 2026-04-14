@@ -51,6 +51,32 @@ const dict = {
     drops: "drops",
     injection: "injection",
     patch: "patch",
+    // Tabs
+    tabExperiment: "Experiment",
+    tabApi: "API",
+    // API list
+    apiDescription: "REST API endpoints for programmatic access to the drug database.",
+    apiParameters: "Parameters",
+    apiExample: "Example",
+    apiRequired: "required",
+    apiNoParams: "No parameters required",
+    // API endpoint descriptions
+    apiSearchDesc: "Search drugs by trade name, generic name, or ingredient",
+    apiDrugDesc: "Get full drug details by TMT ID",
+    apiStatsDesc: "Get database statistics — totals, by form, by route, top countries",
+    apiIngredientsDesc: "Search or list ingredients with drug count",
+    apiIngredientDrugsDesc: "Get all drugs containing a specific ingredient",
+    // API param descriptions
+    paramQuery: "Search query (min 2 chars)",
+    paramQueryOptional: "Search query (min 2 chars, omit to list all)",
+    paramLimit50: "Results per page (default 20, max 50)",
+    paramLimit100: "Results per page (default 20, max 100)",
+    paramOffset: "Pagination offset",
+    paramRoutes: "Comma-separated route filter (e.g. oral,topical)",
+    paramForms: "Comma-separated form filter (e.g. tablet,capsule)",
+    paramCombination: "Filter by multi-ingredient (true/false)",
+    paramTmtId: "TMT ID (path parameter)",
+    paramIngredientName: "Ingredient name (path parameter, URL-encoded)",
   },
   th: {
     title: "ค้นหายา",
@@ -62,7 +88,7 @@ const dict = {
     results: "รายการ",
     typeAtLeast: "พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา",
     // Filter
-    filterRoute: "ช่องทางให้ยา",
+    filterRoute: "ช่องทางการใช้ยา",
     filterForm: "รูปแบบยา",
     filterType: "ประเภท",
     combinationOnly: "ยาผสมเท่านั้น",
@@ -102,6 +128,32 @@ const dict = {
     drops: "ยาหยด",
     injection: "ยาฉีด",
     patch: "แผ่นแปะ",
+    // Tabs
+    tabExperiment: "ทดลองค้นหา",
+    tabApi: "API",
+    // API list
+    apiDescription: "API สำหรับเข้าถึงฐานข้อมูลยาแบบ programmatic",
+    apiParameters: "พารามิเตอร์",
+    apiExample: "ตัวอย่าง",
+    apiRequired: "จำเป็น",
+    apiNoParams: "ไม่ต้องระบุพารามิเตอร์",
+    // API endpoint descriptions
+    apiSearchDesc: "ค้นหายาด้วยชื่อการค้า ชื่อสามัญ หรือตัวยาสำคัญ",
+    apiDrugDesc: "ดูข้อมูลยาฉบับเต็มด้วยรหัส TMT",
+    apiStatsDesc: "ดูสถิติฐานข้อมูล — จำนวนทั้งหมด แยกตามรูปแบบ ช่องทางการใช้ยา ประเทศ",
+    apiIngredientsDesc: "ค้นหาหรือแสดงรายการตัวยาสำคัญพร้อมจำนวนยา",
+    apiIngredientDrugsDesc: "ดูยาทั้งหมดที่มีตัวยาสำคัญที่ระบุ",
+    // API param descriptions
+    paramQuery: "คำค้นหา (อย่างน้อย 2 ตัวอักษร)",
+    paramQueryOptional: "คำค้นหา (อย่างน้อย 2 ตัวอักษร, ไม่ระบุเพื่อแสดงทั้งหมด)",
+    paramLimit50: "จำนวนผลลัพธ์ต่อหน้า (ค่าเริ่มต้น 20, สูงสุด 50)",
+    paramLimit100: "จำนวนผลลัพธ์ต่อหน้า (ค่าเริ่มต้น 20, สูงสุด 100)",
+    paramOffset: "ตำแหน่งเริ่มต้นของผลลัพธ์",
+    paramRoutes: "กรองตามช่องทางการใช้ยา คั่นด้วยจุลภาค (เช่น oral,topical)",
+    paramForms: "กรองตามรูปแบบยา คั่นด้วยจุลภาค (เช่น tablet,capsule)",
+    paramCombination: "กรองตามยาผสม (true/false)",
+    paramTmtId: "รหัส TMT (path parameter)",
+    paramIngredientName: "ชื่อตัวยาสำคัญ (path parameter, URL-encoded)",
   },
 } as const;
 
